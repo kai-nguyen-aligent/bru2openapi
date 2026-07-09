@@ -1,2 +1,13 @@
 node_modules/
 .scratch/
+
+# Built files
+dist/
+tsconfig.tsbuildinfo
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store

@@ -7,10 +7,10 @@
   "bin": {
     "bru2openapi": "./bin/run.js"
   },
-  "main": "src/index.js",
+  "main": "dist/index.js",
   "files": [
     "bin",
-    "src",
+    "dist",
     "Dockerfile"
   ],
   "engines": {
@@ -20,12 +20,16 @@
     "bin": "bru2openapi",
     "commands": {
       "strategy": "single",
-      "target": "./src/index.js"
+      "target": "./dist/index.js"
     }
   },
   "scripts": {
+    "build": "shx rm -rf dist && tsc -b",
+    "dev": "pnpm run build && ./bin/dev.js",
+    "lint": "eslint . --ext .ts",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "prepare": "pnpm run build"
   },
   "dependencies": {
     "@oclif/core": "^4",
@@ -34,6 +38,17 @@
     "path-expression-matcher": "^1.0.0"
   },
   "devDependencies": {
+    "@aligent/ts-code-standards": "^4.0.2",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.10.5",
+    "@typescript-eslint/eslint-plugin": "^8.20.0",
+    "@typescript-eslint/parser": "^8.20.0",
+    "eslint": "^9.18.0",
+    "prettier": "^3.6.2",
+    "shx": "^0.4.0",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
     "vitest": "^3"
-  }
+  },
+  "packageManager": "pnpm@10.17.1"
 }
