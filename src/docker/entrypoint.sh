@@ -1,2 +1,2 @@
 #!/usr/bin/env bash
-exec node /app/dist/docker/entry.js "$@"
+exec node "$(dirname "$0")/entry.js" "$@"

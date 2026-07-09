@@ -24,8 +24,7 @@ flowchart LR
 Requires **Node.js 22+**.
 
 ```bash
-# From GitHub
-npm install -g github:<org>/bru2openapi
+npm install -g bru2openapi
 ```
 
 ## Quick start

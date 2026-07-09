@@ -1,8 +1,14 @@
 {
   "name": "bru2openapi",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "description": "Generate OpenAPI specs from Bruno API collections",
-  "license": "ISC",
+  "author": "Kai Nguyen",
+  "license": "MIT",
+  "keywords": ["openapi", "bruno", "swagger", "api", "mitmproxy"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kai-nguyen-aligent/bru2openapi.git"
+  },
   "type": "module",
   "bin": {
     "bru2openapi": "./bin/run.js"
@@ -10,8 +16,7 @@
   "main": "dist/index.js",
   "files": [
     "bin",
-    "dist",
-    "Dockerfile"
+    "dist"
   ],
   "engines": {
     "node": ">=22"
@@ -24,7 +29,7 @@
     }
   },
   "scripts": {
-    "build": "shx rm -rf dist && tsc -b",
+    "build": "shx rm -rf dist && tsc -b && shx cp src/docker/Dockerfile src/docker/entrypoint.sh dist/docker/",
     "dev": "pnpm run build && ./bin/dev.js",
     "lint": "eslint . --ext .ts",
     "test": "vitest run",

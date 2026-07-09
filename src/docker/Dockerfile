@@ -14,8 +14,7 @@ WORKDIR /app
 # Install local dependencies
 RUN npm init -y && npm i fast-xml-parser path-expression-matcher
 
-COPY dist/ /app/dist/
-COPY src/docker/entrypoint.sh /app/entrypoint.sh
-RUN chmod +x /app/entrypoint.sh
+COPY dist/ /app/
+RUN chmod +x /app/docker/entrypoint.sh
 
-ENTRYPOINT ["/app/entrypoint.sh"]
+ENTRYPOINT ["/app/docker/entrypoint.sh"]

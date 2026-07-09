@@ -44,7 +44,7 @@ export async function ensureImage(): Promise<string> {
     }
 
     console.log(`Building Docker image ${tag}...`);
-    const dockerfilePath = join(PACKAGE_ROOT, 'src', 'docker', 'Dockerfile');
+    const dockerfilePath = join(PACKAGE_ROOT, 'dist', 'docker', 'Dockerfile');
 
     await new Promise<void>((promiseResolve, reject) => {
         const child = spawn('docker', ['build', '-t', tag, '-f', dockerfilePath, PACKAGE_ROOT], {
