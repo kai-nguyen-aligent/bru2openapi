@@ -4,14 +4,20 @@
   "description": "Generate OpenAPI specs from Bruno API collections",
   "author": "Kai Nguyen",
   "license": "MIT",
-  "keywords": ["openapi", "bruno", "swagger", "api", "mitmproxy"],
+  "keywords": [
+    "openapi",
+    "bruno",
+    "swagger",
+    "api",
+    "mitmproxy"
+  ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/kai-nguyen-aligent/bru2openapi.git"
+    "url": "git+https://github.com/kai-nguyen-aligent/bru2openapi.git"
   },
   "type": "module",
   "bin": {
-    "bru2openapi": "./bin/run.js"
+    "bru2openapi": "bin/run.js"
   },
   "main": "dist/index.js",
   "files": [
