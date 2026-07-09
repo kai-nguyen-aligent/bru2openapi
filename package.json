@@ -1,0 +1,39 @@
+{
+  "name": "bru2openapi",
+  "version": "0.1.0",
+  "description": "Generate OpenAPI specs from Bruno API collections",
+  "license": "ISC",
+  "type": "module",
+  "bin": {
+    "bru2openapi": "./bin/run.js"
+  },
+  "main": "src/index.js",
+  "files": [
+    "bin",
+    "src",
+    "Dockerfile"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "oclif": {
+    "bin": "bru2openapi",
+    "commands": {
+      "strategy": "single",
+      "target": "./src/index.js"
+    }
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@oclif/core": "^4",
+    "fast-xml-parser": "^5.9.0",
+    "js-yaml": "^4.2.0",
+    "path-expression-matcher": "^1.0.0"
+  },
+  "devDependencies": {
+    "vitest": "^3"
+  }
+}
